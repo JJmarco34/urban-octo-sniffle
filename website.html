@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Water Bottle Order</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f0f0;
+            padding: 20px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            background: #4CAF50;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Order Water</h2>
+
+    <label>How many bottles?</label><br>
+    <input type="number" id="amount" min="1" placeholder="Enter amount"><br><br>
+
+    <label>
+        <input type="checkbox" id="bottleCheck">
+        Put it in a bottle
+    </label><br><br>
+
+    <button onclick="submitOrder()">Submit Order</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+function submitOrder() {
+    let amount = document.getElementById("amount").value;
+    let bottled = document.getElementById("bottleCheck").checked;
+
+    if (amount === "" || amount <= 0) {
+        document.getElementById("result").innerText = "Please enter a valid amount.";
+        return;
+    }
+
+    let message = "You ordered " + amount + " water";
+
+    if (bottled) {
+        message += " in bottles.";
+    } else {
+        message += " (not bottled).";
+    }
+
+    document.getElementById("result").innerText = message;
+}
+</script>
+
+</body>
+</html>
